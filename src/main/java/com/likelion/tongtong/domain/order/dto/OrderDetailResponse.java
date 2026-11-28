@@ -26,6 +26,9 @@ public record OrderDetailResponse(
         Integer maxParticipants,
         @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
         LocalDateTime recruitDeadline,
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        @Schema(description = "참여한 시각. 배달 완료·취소 주문의 날짜 표시에 사용")
+        LocalDateTime orderedAt,
         List<OrderItemResponse> items,
         Integer totalAmount,
         PaymentMethod paymentMethod,
@@ -49,6 +52,7 @@ public record OrderDetailResponse(
                 currentParticipants,
                 room.getMaxParticipants(),
                 room.getRecruitDeadline(),
+                order.getCreatedAt(),
                 items.stream().map(OrderItemResponse::from).toList(),
                 order.getTotalAmount(),
                 order.getPaymentMethod(),
