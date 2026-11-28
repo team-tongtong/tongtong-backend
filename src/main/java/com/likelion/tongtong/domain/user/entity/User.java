@@ -22,6 +22,16 @@ public class User extends BaseTimeEntity {
     @Column(name = "user_id")
     private Long id;
 
+    // 배포 DB는 ddl-auto: update로 칸이 추가되므로 기존 행이 있어도 실패하지 않게 nullable로 둔다
+    @Column(length = 30)
+    private String nickname;
+
+    @Column(length = 30)
+    private String name;
+
+    @Column(length = 100)
+    private String email;
+
     public static User create() {
         return new User();
     }
