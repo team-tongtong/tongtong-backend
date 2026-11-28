@@ -35,6 +35,8 @@ import lombok.RequiredArgsConstructor;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
@@ -289,6 +291,43 @@ class OrderServiceTest {
 
         // then
         assertThat(response.orders()).isEmpty();
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "RECRUIT_COMPLETED, JOINED, true, true",
+            "ARRIVED, PICKED_UP, true, true",
+            "RECRUITING, JOINED, false, false",
+            "RECRUIT_COMPLETED, CANCELED, true, false",
+            "CANCELED, JOINED, false, false",
+            "RECRUIT_COMPLETED, JOINED, false, false"
+    })
+    @DisplayName("주문 목록과 상세의 도착 예정 시각을 모집 완료 시각과 주문 상태에 따라 반환한다")
+    void returnsEstimatedArrivalAt(RoomStatus roomStatus, OrderStatus orderStatus,
+                                   boolean hasCompletedAt, boolean hasEstimate) {
+        // given
+        LocalDateTime completedAt = LocalDateTime.of(2026, 11, 29, 18, 0);
+        Room room = createRoom(roomStatus);
+        if (hasCompletedAt) {
+            room.completeRecruit(completedAt);
+            if (roomStatus == RoomStatus.ARRIVED) {
+                room.arrive();
+            }
+        }
+        roomRepository.save(room);
+        User me = userRepository.save(User.create());
+        Order order = orderRepository.save(createOrder(room, me, orderStatus));
+
+        // when
+        OrderListResponse list = orderService.getOrders(me.getId(), null);
+        OrderDetailResponse detail = orderService.getOrder(order.getId());
+
+        // then
+        LocalDateTime expected = hasEstimate ? LocalDateTime.of(2026, 11, 29, 18, 32) : null;
+        assertThat(list.orders())
+                .extracting(OrderSummaryResponse::orderId, OrderSummaryResponse::estimatedArrivalAt)
+                .containsExactly(tuple(order.getId(), expected));
+        assertThat(detail.estimatedArrivalAt()).isEqualTo(expected);
     }
 
     private Store createStore() {

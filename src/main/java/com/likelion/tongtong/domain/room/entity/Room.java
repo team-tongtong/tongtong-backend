@@ -58,6 +58,9 @@ public class Room extends BaseTimeEntity {
     @Column(nullable = false)
     private LocalDateTime recruitDeadline;
 
+    @Column(name = "recruit_completed_at")
+    private LocalDateTime recruitCompletedAt;
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(nullable = false, length = 20)
@@ -80,8 +83,16 @@ public class Room extends BaseTimeEntity {
         return status == RoomStatus.RECRUITING && recruitDeadline.isAfter(now);
     }
 
-    public void completeRecruit() {
+    public void completeRecruit(LocalDateTime completedAt) {
         this.status = RoomStatus.RECRUIT_COMPLETED;
+        this.recruitCompletedAt = completedAt;
+    }
+
+    public LocalDateTime estimateArrivalAt() {
+        if (recruitCompletedAt == null || (status != RoomStatus.RECRUIT_COMPLETED && status != RoomStatus.ARRIVED)) {
+            return null;
+        }
+        return recruitCompletedAt.plusMinutes(store.getDeliveryMinutes());
     }
 
     // 마감 시각이 지났는데 아직 모집중이면 자동 취소 대상이다

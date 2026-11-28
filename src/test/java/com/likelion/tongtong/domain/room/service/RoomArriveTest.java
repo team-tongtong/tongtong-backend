@@ -65,7 +65,11 @@ class RoomArriveTest {
     @DisplayName("모집 완료된 방을 배달 완료로 바꾸고 취소하지 않은 주문의 픽업 코드를 주문 ID 순으로 반환한다")
     void arrivesCompletedRoom() {
         // given
-        Room room = roomRepository.save(createRoom(RoomStatus.RECRUIT_COMPLETED));
+        LocalDateTime completedAt = LocalDateTime.of(2026, 11, 29, 18, 0);
+        Room room = createRoom(RoomStatus.RECRUITING);
+        room.completeRecruit(completedAt);
+        roomRepository.save(room);
+        LocalDateTime estimatedArrivalAt = room.estimateArrivalAt();
         Order first = orderRepository.save(createOrder(room, OrderStatus.JOINED, "04821"));
         orderRepository.save(createOrder(room, OrderStatus.CANCELED, null));
         Order second = orderRepository.save(createOrder(room, OrderStatus.JOINED, "71930"));
@@ -79,7 +83,10 @@ class RoomArriveTest {
         assertThat(response.pickupCodes()).containsExactly(
                 new PickupCodeResponse(first.getId(), "04821"),
                 new PickupCodeResponse(second.getId(), "71930"));
-        assertThat(roomRepository.findById(room.getId()).orElseThrow().getStatus()).isEqualTo(RoomStatus.ARRIVED);
+        Room arrivedRoom = roomRepository.findById(room.getId()).orElseThrow();
+        assertThat(arrivedRoom.getStatus()).isEqualTo(RoomStatus.ARRIVED);
+        assertThat(arrivedRoom.getRecruitCompletedAt()).isEqualTo(completedAt);
+        assertThat(arrivedRoom.estimateArrivalAt()).isEqualTo(estimatedArrivalAt);
     }
 
     @Test

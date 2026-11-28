@@ -286,7 +286,7 @@ public class RoomService {
             return;
         }
 
-        room.completeRecruit();
+        room.completeRecruit(LocalDateTime.now(clock));
         Set<String> issuedCodes = new HashSet<>();
         for (Order participant : participants) {
             participant.pay(issuePickupCode(issuedCodes));

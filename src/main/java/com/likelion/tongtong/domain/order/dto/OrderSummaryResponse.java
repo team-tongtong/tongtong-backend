@@ -20,7 +20,9 @@ public record OrderSummaryResponse(
         @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
         LocalDateTime recruitDeadline,
         @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
-        LocalDateTime orderedAt
+        LocalDateTime orderedAt,
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        LocalDateTime estimatedArrivalAt
 ) {
 
     public static OrderSummaryResponse from(Order order) {
@@ -35,7 +37,8 @@ public record OrderSummaryResponse(
                 room.getStatus(),
                 order.getStatus(),
                 room.getRecruitDeadline(),
-                order.getCreatedAt()
+                order.getCreatedAt(),
+                order.getStatus() == OrderStatus.CANCELED ? null : room.estimateArrivalAt()
         );
     }
 }

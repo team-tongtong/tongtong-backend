@@ -225,6 +225,7 @@ class RoomCreationTest {
         assertThat(room.get("shared_menu_id")).isEqualTo(sharedMenuId);
         assertThat(room.get("max_participants")).isEqualTo(3);
         assertThat(room.get("status")).isEqualTo("RECRUITING");
+        assertThat(room.get("recruit_completed_at")).isNull();
         assertThat(jdbc.queryForObject("select recruit_deadline from room where room_id = ?",
                 LocalDateTime.class, created.roomId())).isEqualTo(NOW.plusMinutes(10));
     }

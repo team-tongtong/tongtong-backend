@@ -26,7 +26,9 @@ public record OrderDetailResponse(
         List<OrderItemResponse> items,
         Integer totalAmount,
         PaymentMethod paymentMethod,
-        boolean cancelable
+        boolean cancelable,
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        LocalDateTime estimatedArrivalAt
 ) {
 
     public static OrderDetailResponse from(Order order, long currentParticipants, List<OrderItem> items) {
@@ -45,7 +47,8 @@ public record OrderDetailResponse(
                 items.stream().map(OrderItemResponse::from).toList(),
                 order.getTotalAmount(),
                 order.getPaymentMethod(),
-                order.isCancelable()
+                order.isCancelable(),
+                order.getStatus() == OrderStatus.CANCELED ? null : room.estimateArrivalAt()
         );
     }
 }
