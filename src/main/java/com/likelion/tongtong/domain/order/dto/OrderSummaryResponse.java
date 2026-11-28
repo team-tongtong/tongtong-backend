@@ -6,6 +6,7 @@ import com.likelion.tongtong.domain.order.entity.OrderStatus;
 import com.likelion.tongtong.domain.room.entity.Room;
 import com.likelion.tongtong.domain.room.entity.RoomStatus;
 import com.likelion.tongtong.domain.room.entity.Track;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 
 public record OrderSummaryResponse(
@@ -22,6 +23,7 @@ public record OrderSummaryResponse(
         @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
         LocalDateTime orderedAt,
         @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        @Schema(types = {"string", "null"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
         LocalDateTime estimatedArrivalAt
 ) {
 
