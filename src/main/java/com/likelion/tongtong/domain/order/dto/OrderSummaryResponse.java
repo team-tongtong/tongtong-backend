@@ -16,6 +16,8 @@ public record OrderSummaryResponse(
         String storeImageUrl,
         String spotName,
         Track track,
+        @Schema(types = {"string", "null"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        String representativeMenuName,
         RoomStatus status,
         OrderStatus orderStatus,
         @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
@@ -29,6 +31,9 @@ public record OrderSummaryResponse(
 
     public static OrderSummaryResponse from(Order order) {
         Room room = order.getRoom();
+        String representativeMenuName = room.getTrack() == Track.PORTION
+                ? room.getSharedMenu().getName()
+                : null;
         return new OrderSummaryResponse(
                 order.getId(),
                 room.getId(),
@@ -36,6 +41,7 @@ public record OrderSummaryResponse(
                 room.getStore().getImageUrl(),
                 room.getSpot().getName(),
                 room.getTrack(),
+                representativeMenuName,
                 room.getStatus(),
                 order.getStatus(),
                 room.getRecruitDeadline(),
