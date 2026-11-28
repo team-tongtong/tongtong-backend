@@ -35,7 +35,7 @@ public class RoomController {
 
     @GetMapping
     @Operation(summary = "모집방 목록 조회",
-            description = "모집 중이며 마감 전인 방을 마감 시각순으로 반환합니다. 트랙을 생략하면 두 트랙을 모두 조회합니다.")
+            description = "모집 중이며 마감 전인 방을 마감 시각순으로 반환합니다. 트랙을 생략하면 두 트랙을 모두 조회합니다. 참여자가 0명인 방은 제외합니다.")
     public ApiResponse<RoomListResponse> getRooms(@RequestParam(name = "track", required = false) Track track) {
         return ApiResponse.success(SuccessCode.SUCCESS, roomService.getRooms(track));
     }

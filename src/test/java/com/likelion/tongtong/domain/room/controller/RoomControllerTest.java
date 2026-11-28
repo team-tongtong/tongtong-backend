@@ -95,6 +95,7 @@ class RoomControllerTest {
         saveOrder(portionRoom, OrderStatus.JOINED);
         saveOrder(portionRoom, OrderStatus.PICKED_UP);
         Room individualRoom = saveRoom(Track.INDIVIDUAL, RoomStatus.RECRUITING, NOW.plusSeconds(1));
+        saveOrder(individualRoom, OrderStatus.JOINED);
         saveRoom(Track.PORTION, RoomStatus.RECRUITING, NOW);
         saveRoom(Track.PORTION, RoomStatus.RECRUITING, NOW.minusSeconds(1));
         saveRoom(Track.INDIVIDUAL, RoomStatus.RECRUIT_COMPLETED, NOW.plusMinutes(5));
@@ -114,7 +115,7 @@ class RoomControllerTest {
                 .andExpect(jsonPath("$.data.rooms[0].track").value("INDIVIDUAL"))
                 .andExpect(jsonPath("$.data.rooms[0].representativeMenuName").hasJsonPath())
                 .andExpect(jsonPath("$.data.rooms[0].representativeMenuName").value(nullValue()))
-                .andExpect(jsonPath("$.data.rooms[0].currentParticipants").value(0))
+                .andExpect(jsonPath("$.data.rooms[0].currentParticipants").value(1))
                 .andExpect(jsonPath("$.data.rooms[0].maxParticipants").value(4))
                 .andExpect(jsonPath("$.data.rooms[0].recruitDeadline")
                         .value(individualRoom.getRecruitDeadline().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME)))
@@ -128,8 +129,8 @@ class RoomControllerTest {
     @DisplayName("트랙을 지정하면 요청한 트랙의 모집방만 반환한다")
     void returnsOnlyRequestedTrack() throws Exception {
         // given
-        saveRoom(Track.PORTION, RoomStatus.RECRUITING, NOW.plusMinutes(10));
-        saveRoom(Track.INDIVIDUAL, RoomStatus.RECRUITING, NOW.plusMinutes(10));
+        saveOrder(saveRoom(Track.PORTION, RoomStatus.RECRUITING, NOW.plusMinutes(10)), OrderStatus.JOINED);
+        saveOrder(saveRoom(Track.INDIVIDUAL, RoomStatus.RECRUITING, NOW.plusMinutes(10)), OrderStatus.JOINED);
 
         // when and then
         mockMvc.perform(get(ROOMS_URL).param("track", "PORTION"))
