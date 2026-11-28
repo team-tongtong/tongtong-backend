@@ -82,7 +82,7 @@ class RoomCreationTest {
                 where not exists (select 1 from users where user_id = 1)
                 """);
         store = saveStore();
-        spot = spotRepository.save(Spot.builder().name("통통 스팟").build());
+        spot = spotRepository.save(Spot.builder().name("통통 스팟").shortName("통통").build());
         personalMenu = saveMenu(store, "콜라", 2_500, false);
         shareableMenu = saveMenu(store, "찜닭", 27_800, true);
     }

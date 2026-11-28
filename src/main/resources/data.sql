@@ -29,10 +29,10 @@ INSERT INTO `store` (`store_id`, `name`, `category`, `image_url`, `rating`, `rev
     (7, '밀플랜비 한양대에리카점', '부리또', 'https://i.ibb.co/d0kzmg5F/images-2.jpg', 4.1, 88, 830, 20000, 2000, 25, 450, '22:00:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
 ON DUPLICATE KEY UPDATE `store_id` = `store_id`;
 
-INSERT INTO `spot` (`spot_id`, `name`, `description`, `map_image_url`, `created_at`, `updated_at`) VALUES
-    (1, '기숙사', '행복관 1층 로비 내 지정 픽업 구역', 'https://i.ibb.co/JjnYg2d5/picup3.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (2, '셔틀콕', '셔틀콕 정류장 옆 지정 픽업 구역', 'https://i.ibb.co/9mrNh5F9/pickup2.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (3, 'ERICA 정문', '정문 수위실 옆 배달 픽업 구역', 'https://i.ibb.co/GQsg27Sn/pickup1.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
+INSERT INTO `spot` (`spot_id`, `name`, `short_name`, `description`, `map_image_url`, `created_at`, `updated_at`) VALUES
+    (1, '한양대학교 ERICA 행복관 1층', '기숙사', '행복관 1층 로비 내 지정 픽업 구역', 'https://i.ibb.co/JjnYg2d5/picup3.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (2, '한양대학교 ERICA 셔틀콕', '셔틀콕', '셔틀콕 정류장 옆 지정 픽업 구역', 'https://i.ibb.co/9mrNh5F9/pickup2.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (3, '한양대학교 ERICA 정문', 'ERICA 정문', '정문 수위실 옆 배달 픽업 구역', 'https://i.ibb.co/GQsg27Sn/pickup1.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
 ON DUPLICATE KEY UPDATE `spot_id` = `spot_id`;
 
 INSERT INTO `menu` (`menu_id`, `store_id`, `name`, `description`, `price`, `image_url`, `portionable`, `created_at`, `updated_at`) VALUES

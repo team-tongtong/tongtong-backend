@@ -79,7 +79,7 @@ class RoomJoinTest {
         insertUser(ANOTHER_USER_ID);
         otherUser = userRepository.findById(OTHER_USER_ID).orElseThrow();
         store = storeRepository.save(createStore());
-        spot = spotRepository.save(Spot.builder().name("한양대 ERICA 행복관 1층").build());
+        spot = spotRepository.save(Spot.builder().name("한양대 ERICA 행복관 1층").shortName("기숙사").build());
         burger = menuRepository.save(createMenu(store, "불고기 버거 세트", 7_000, false));
         jjimdak = menuRepository.save(createMenu(store, "까만찜닭", 27_800, true));
     }

@@ -67,7 +67,7 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         store = storeRepository.save(createStore());
-        spot = spotRepository.save(Spot.builder().name("한양대 ERICA 행복관 1층").build());
+        spot = spotRepository.save(Spot.builder().name("한양대 ERICA 행복관 1층").shortName("기숙사").build());
     }
 
     @Test

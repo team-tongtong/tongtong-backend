@@ -92,7 +92,7 @@ class RoomDetailResponseTest {
         setField(store, "id", 2L);
         Room room = Room.builder()
                 .store(store)
-                .spot(Spot.builder().name("정문").build())
+                .spot(Spot.builder().name("정문").shortName("정문").build())
                 .track(track)
                 .status(status)
                 .sharedMenu(sharedMenu)
