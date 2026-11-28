@@ -38,6 +38,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             join fetch o.room r
             join fetch r.store
             join fetch r.spot
+            left join fetch r.sharedMenu
             where o.user.id = :userId
             order by o.createdAt desc, o.id desc
             """)
@@ -49,6 +50,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             join fetch o.room r
             join fetch r.store
             join fetch r.spot
+            left join fetch r.sharedMenu
             where o.user.id = :userId
               and r.status = :roomStatus
               and o.status <> :canceledOrderStatus
@@ -64,6 +66,7 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
             join fetch o.room r
             join fetch r.store
             join fetch r.spot
+            left join fetch r.sharedMenu
             where o.user.id = :userId
               and (r.status = :canceledRoomStatus or o.status = :canceledOrderStatus)
             order by o.createdAt desc, o.id desc

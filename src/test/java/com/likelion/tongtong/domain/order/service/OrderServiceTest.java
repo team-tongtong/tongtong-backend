@@ -281,6 +281,36 @@ class OrderServiceTest {
     }
 
     @Test
+    @DisplayName("주문 목록의 대표 메뉴는 나눠통이면 함께 나눌 메뉴 이름, 아껴통이면 null이다")
+    void returnsRepresentativeMenuNameByTrack() {
+        // given
+        User me = userRepository.save(User.create());
+        Menu sharedMenu = menuRepository.save(createMenu("까만찜닭", true));
+        Room portionRoom = roomRepository.save(Room.builder()
+                .store(store)
+                .spot(spot)
+                .track(Track.PORTION)
+                .sharedMenu(sharedMenu)
+                .maxParticipants(4)
+                .recruitDeadline(LocalDateTime.of(2026, 11, 24, 16, 0))
+                .status(RoomStatus.RECRUITING)
+                .build());
+        Order portionOrder = orderRepository.save(createOrder(portionRoom, me, OrderStatus.JOINED));
+        Order individualOrder = orderRepository.save(createOrder(roomRepository.save(createRoom(RoomStatus.RECRUITING)),
+                me, OrderStatus.JOINED));
+
+        // when
+        OrderListResponse response = orderService.getOrders(me.getId(), null);
+
+        // then
+        assertThat(response.orders())
+                .extracting(OrderSummaryResponse::orderId, OrderSummaryResponse::representativeMenuName)
+                .containsExactlyInAnyOrder(
+                        tuple(portionOrder.getId(), "까만찜닭"),
+                        tuple(individualOrder.getId(), null));
+    }
+
+    @Test
     @DisplayName("주문이 없으면 빈 목록을 반환한다")
     void returnsEmptyListWhenNoOrders() {
         // given
