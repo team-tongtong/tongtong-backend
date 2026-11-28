@@ -100,6 +100,25 @@ class OrderServiceTest {
     }
 
     @Test
+    @DisplayName("주문 상세는 참여한 시각을 주문 목록과 같은 값으로 반환한다")
+    void returnsOrderedAt() {
+        // given
+        User me = userRepository.save(User.create());
+        Order order = orderRepository.save(createOrder(roomRepository.save(createRoom(RoomStatus.ARRIVED)), me,
+                OrderStatus.PICKED_UP));
+
+        // when
+        OrderDetailResponse detail = orderService.getOrder(order.getId());
+        OrderListResponse list = orderService.getOrders(me.getId(), null);
+
+        // then
+        assertThat(detail.orderedAt()).isNotNull().isEqualTo(order.getCreatedAt());
+        assertThat(list.orders())
+                .extracting(OrderSummaryResponse::orderedAt)
+                .containsExactly(detail.orderedAt());
+    }
+
+    @Test
     @DisplayName("담은 메뉴를 메뉴 이름, 수량, 함께 나눌 메뉴 여부로 반환한다")
     void returnsOrderItems() {
         // given
