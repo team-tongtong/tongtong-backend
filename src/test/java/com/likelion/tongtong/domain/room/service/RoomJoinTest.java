@@ -324,6 +324,7 @@ class RoomJoinTest {
     private Store createStore(int minOrderAmount) {
         return Store.builder()
                 .name("두찜 안산한대앞역점")
+                .brandName("두찜")
                 .category("찜닭")
                 .rating(new BigDecimal("4.9"))
                 .reviewCount(259)

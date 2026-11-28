@@ -76,6 +76,26 @@ class RoomListTest {
     }
 
     @Test
+    @DisplayName("모집방 목록은 지점명이 들어간 가게 이름과 지점명을 뺀 브랜드명을 함께 반환한다")
+    void returnsStoreNameAndBrandName() {
+        // given
+        Room room = roomRepository.save(createRoom(LocalDateTime.now(clock).plusMinutes(30)));
+        orderRepository.save(createOrder(room, OrderStatus.JOINED));
+
+        // when
+        List<RoomSummaryResponse> rooms = roomService.getRooms(null).rooms();
+
+        // then
+        assertThat(rooms)
+                .filteredOn(summary -> summary.roomId().equals(room.getId()))
+                .singleElement()
+                .satisfies(summary -> {
+                    assertThat(summary.storeName()).isEqualTo("두찜 안산한대앞역점");
+                    assertThat(summary.storeBrandName()).isEqualTo("두찜");
+                });
+    }
+
+    @Test
     @DisplayName("참여자가 모두 취소해 0명이 된 방은 목록에 보이지 않는다")
     void hidesRoomWithoutJoinedOrder() {
         // given
@@ -92,6 +112,7 @@ class RoomListTest {
     private Store createStore() {
         return Store.builder()
                 .name("두찜 안산한대앞역점")
+                .brandName("두찜")
                 .category("찜닭")
                 .rating(new BigDecimal("4.9"))
                 .reviewCount(259)

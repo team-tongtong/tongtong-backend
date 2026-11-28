@@ -16,6 +16,8 @@ public record OrderDetailResponse(
         Long orderId,
         Long roomId,
         String storeName,
+        @Schema(description = "지점명을 뺀 브랜드명 (나눠통 제목용)", example = "두찜")
+        String storeBrandName,
         String spotName,
         Track track,
         RoomStatus status,
@@ -39,6 +41,7 @@ public record OrderDetailResponse(
                 order.getId(),
                 room.getId(),
                 room.getStore().getName(),
+                room.getStore().getBrandName(),
                 room.getSpot().getName(),
                 room.getTrack(),
                 room.getStatus(),

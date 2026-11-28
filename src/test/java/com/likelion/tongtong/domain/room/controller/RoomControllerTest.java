@@ -68,6 +68,7 @@ class RoomControllerTest {
         when(clock.getZone()).thenReturn(SEOUL);
         store = Store.builder()
                 .name("테스트 가게")
+                .brandName("테스트")
                 .category("한식")
                 .imageUrl(STORE_IMAGE_URL)
                 .rating(new BigDecimal("4.5"))

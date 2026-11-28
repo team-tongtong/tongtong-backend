@@ -16,6 +16,8 @@ public record RoomDetailResponse(
         Long roomId,
         Long storeId,
         String storeName,
+        @Schema(description = "지점명을 뺀 브랜드명 (나눠통 제목용)", example = "두찜")
+        String storeBrandName,
         Track track,
         RoomStatus status,
         String spotName,
@@ -47,6 +49,7 @@ public record RoomDetailResponse(
                 room.getId(),
                 store.getId(),
                 store.getName(),
+                store.getBrandName(),
                 room.getTrack(),
                 room.getStatus(),
                 room.getSpot().getName(),

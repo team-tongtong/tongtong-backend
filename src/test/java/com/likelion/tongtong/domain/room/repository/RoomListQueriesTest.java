@@ -61,6 +61,7 @@ class RoomListQueriesTest {
     void setUp() {
         store = Store.builder()
                 .name("테스트 가게")
+                .brandName("테스트")
                 .category("한식")
                 .rating(new BigDecimal("4.5"))
                 .reviewCount(0)

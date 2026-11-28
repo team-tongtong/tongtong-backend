@@ -258,7 +258,7 @@ class RoomCreationTest {
     }
 
     private Store saveStore() {
-        return storeRepository.save(Store.builder().name("테스트 가게").category("한식")
+        return storeRepository.save(Store.builder().name("테스트 가게").brandName("테스트").category("한식")
                 .rating(new BigDecimal("4.5")).reviewCount(0).orderCount(0).minOrderAmount(10_000)
                 .deliveryFee(2_000).deliveryMinutes(20).distanceMeters(300).lastOrderTime(LocalTime.of(21, 0))
                 .build());
