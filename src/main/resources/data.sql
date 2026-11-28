@@ -30,7 +30,7 @@ INSERT INTO `store` (`store_id`, `name`, `category`, `image_url`, `rating`, `rev
 ON DUPLICATE KEY UPDATE `store_id` = `store_id`;
 
 INSERT INTO `spot` (`spot_id`, `name`, `description`, `map_image_url`, `created_at`, `updated_at`) VALUES
-    (1, '기숙사', '창의관 1층 로비 내 지정 픽업 구역', 'https://i.ibb.co/JjnYg2d5/picup3.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (1, '기숙사', '행복관 1층 로비 내 지정 픽업 구역', 'https://i.ibb.co/JjnYg2d5/picup3.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
     (2, '셔틀콕', '셔틀콕 정류장 옆 지정 픽업 구역', 'https://i.ibb.co/9mrNh5F9/pickup2.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
     (3, 'ERICA 정문', '정문 수위실 옆 배달 픽업 구역', 'https://i.ibb.co/GQsg27Sn/pickup1.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
 ON DUPLICATE KEY UPDATE `spot_id` = `spot_id`;
