@@ -8,6 +8,7 @@ import com.likelion.tongtong.domain.order.entity.PaymentMethod;
 import com.likelion.tongtong.domain.room.entity.Room;
 import com.likelion.tongtong.domain.room.entity.RoomStatus;
 import com.likelion.tongtong.domain.room.entity.Track;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -26,7 +27,10 @@ public record OrderDetailResponse(
         List<OrderItemResponse> items,
         Integer totalAmount,
         PaymentMethod paymentMethod,
-        boolean cancelable
+        boolean cancelable,
+        @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
+        @Schema(types = {"string", "null"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
+        LocalDateTime estimatedArrivalAt
 ) {
 
     public static OrderDetailResponse from(Order order, long currentParticipants, List<OrderItem> items) {
@@ -45,7 +49,8 @@ public record OrderDetailResponse(
                 items.stream().map(OrderItemResponse::from).toList(),
                 order.getTotalAmount(),
                 order.getPaymentMethod(),
-                order.isCancelable()
+                order.isCancelable(),
+                order.getStatus() == OrderStatus.CANCELED ? null : room.estimateArrivalAt()
         );
     }
 }

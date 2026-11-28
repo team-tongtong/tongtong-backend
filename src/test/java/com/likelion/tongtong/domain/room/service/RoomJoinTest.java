@@ -104,6 +104,7 @@ class RoomJoinTest {
         Order saved = orderRepository.findById(response.orderId()).orElseThrow();
         assertThat(saved.getUser().getId()).isEqualTo(FIXED_USER_ID);
         assertThat(saved.getStatus()).isEqualTo(OrderStatus.JOINED);
+        assertThat(room.getRecruitCompletedAt()).isNull();
     }
 
     @Test
@@ -114,10 +115,17 @@ class RoomJoinTest {
         Order hostOrder = saveOrder(room, otherUser, OrderStatus.JOINED, 7_000);
 
         // when
+        LocalDateTime beforeJoin = LocalDateTime.now(clock);
         JoinRoomResponse response = roomService.joinRoom(room.getId(), request(new MenuItem(burger.getId(), 1)));
+        LocalDateTime afterJoin = LocalDateTime.now(clock);
 
         // then
         assertThat(response.roomStatus()).isEqualTo(RoomStatus.RECRUIT_COMPLETED);
+        roomRepository.flush();
+        LocalDateTime completedAt = jdbcTemplate.queryForObject(
+                "select recruit_completed_at from room where room_id = ?", LocalDateTime.class, room.getId());
+        // DB의 마이크로초 정밀도를 고려해 비교한다
+        assertThat(completedAt).isBetween(beforeJoin.minusNanos(1_000), afterJoin.plusNanos(1_000));
         assertThat(response.paymentStatus()).isEqualTo(PaymentStatus.PAID);
         Order myOrder = orderRepository.findById(response.orderId()).orElseThrow();
         assertThat(List.of(hostOrder, myOrder))
@@ -139,7 +147,9 @@ class RoomJoinTest {
         assertError(() -> roomService.joinRoom(room.getId(), request(new MenuItem(burger.getId(), 1))),
                 ErrorCode.MIN_ORDER_NOT_MET);
         assertThat(orderRepository.countByRoomIdAndStatusNot(room.getId(), OrderStatus.CANCELED)).isEqualTo(1);
-        assertThat(roomRepository.findById(room.getId()).orElseThrow().getStatus()).isEqualTo(RoomStatus.RECRUITING);
+        Room unchanged = roomRepository.findById(room.getId()).orElseThrow();
+        assertThat(unchanged.getStatus()).isEqualTo(RoomStatus.RECRUITING);
+        assertThat(unchanged.getRecruitCompletedAt()).isNull();
     }
 
     @Test
