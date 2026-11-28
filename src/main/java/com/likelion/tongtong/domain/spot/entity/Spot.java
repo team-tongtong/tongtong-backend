@@ -26,6 +26,10 @@ public class Spot extends BaseTimeEntity {
     @Column(nullable = false, length = 50)
     private String name;
 
+    // 홈 화면 칩에 표시하는 짧은 이름
+    @Column(nullable = false, length = 50)
+    private String shortName;
+
     @Column(length = 100)
     private String description;
 
@@ -33,8 +37,9 @@ public class Spot extends BaseTimeEntity {
     private String mapImageUrl;
 
     @Builder
-    private Spot(String name, String description, String mapImageUrl) {
+    private Spot(String name, String shortName, String description, String mapImageUrl) {
         this.name = name;
+        this.shortName = shortName;
         this.description = description;
         this.mapImageUrl = mapImageUrl;
     }

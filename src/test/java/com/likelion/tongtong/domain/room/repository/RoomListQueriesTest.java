@@ -61,6 +61,7 @@ class RoomListQueriesTest {
     void setUp() {
         store = Store.builder()
                 .name("테스트 가게")
+                .brandName("테스트")
                 .category("한식")
                 .rating(new BigDecimal("4.5"))
                 .reviewCount(0)
@@ -71,7 +72,7 @@ class RoomListQueriesTest {
                 .distanceMeters(300)
                 .lastOrderTime(LocalTime.of(21, 0))
                 .build();
-        spot = Spot.builder().name("테스트 스팟").build();
+        spot = Spot.builder().name("테스트 스팟").shortName("테스트").build();
         sharedMenu = Menu.builder().store(store).name("함께 나눌 메뉴").price(12_000).portionable(true).build();
         entityManager.persist(store);
         entityManager.persist(spot);

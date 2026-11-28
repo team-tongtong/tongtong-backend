@@ -19,20 +19,20 @@ INSERT INTO `users` (`user_id`, `nickname`, `name`, `email`, `created_at`, `upda
     (6, NULL, NULL, NULL, DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
 ON DUPLICATE KEY UPDATE `user_id` = `user_id`;
 
-INSERT INTO `store` (`store_id`, `name`, `category`, `image_url`, `rating`, `review_count`, `order_count`, `min_order_amount`, `delivery_fee`, `delivery_minutes`, `distance_meters`, `last_order_time`, `created_at`, `updated_at`) VALUES
-    (1, '두찜 안산한대앞역점', '찜닭', 'https://i.ibb.co/TqTWxsXg/images-1.png', 4.9, 259, 1200, 13500, 2000, 32, 650, '23:50:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (2, 'BHC치킨 안산사동점', '치킨', 'https://i.ibb.co/Q7gqxqH1/207910-207569-1231.jpg', 4.6, 152, 910, 21000, 3000, 40, 400, '23:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (3, '동대문엽기떡볶이 한양대에리카점', '떡볶이', 'https://i.ibb.co/2376fc4k/images.png', 4.5, 203, 1100, 14000, 3000, 35, 700, '23:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (4, '가장맛있는족발 한대앞역점', '족발', 'https://i.ibb.co/99ThMVhC/images.jpg', 4.4, 71, 380, 30000, 3000, 50, 850, '23:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (5, '텐버거 안산한양대점', '햄버거', 'https://i.ibb.co/k61zJ0cH/TENBURGER22-02-1019x1024.jpg', 4.8, 96, 540, 12000, 2500, 25, 250, '20:55:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (6, '피자스쿨 안산한양대점', '피자', 'https://i.ibb.co/d4XpYg0f/images-1.jpg', 4.4, 119, 640, 14000, 2500, 30, 500, '20:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (7, '밀플랜비 한양대에리카점', '부리또', 'https://i.ibb.co/d0kzmg5F/images-2.jpg', 4.1, 88, 830, 20000, 2000, 25, 450, '22:00:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
+INSERT INTO `store` (`store_id`, `name`, `brand_name`, `category`, `image_url`, `rating`, `review_count`, `order_count`, `min_order_amount`, `delivery_fee`, `delivery_minutes`, `distance_meters`, `last_order_time`, `created_at`, `updated_at`) VALUES
+    (1, '두찜 안산한대앞역점', '두찜', '찜닭', 'https://i.ibb.co/TqTWxsXg/images-1.png', 4.9, 259, 1200, 13500, 2000, 32, 650, '23:50:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (2, 'BHC치킨 안산사동점', 'BHC치킨', '치킨', 'https://i.ibb.co/Q7gqxqH1/207910-207569-1231.jpg', 4.6, 152, 910, 21000, 3000, 40, 400, '23:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (3, '동대문엽기떡볶이 한양대에리카점', '동대문엽기떡볶이', '떡볶이', 'https://i.ibb.co/2376fc4k/images.png', 4.5, 203, 1100, 14000, 3000, 35, 700, '23:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (4, '가장맛있는족발 한대앞역점', '가장맛있는족발', '족발', 'https://i.ibb.co/99ThMVhC/images.jpg', 4.4, 71, 380, 30000, 3000, 50, 850, '23:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (5, '텐버거 안산한양대점', '텐버거', '햄버거', 'https://i.ibb.co/k61zJ0cH/TENBURGER22-02-1019x1024.jpg', 4.8, 96, 540, 12000, 2500, 25, 250, '20:55:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (6, '피자스쿨 안산한양대점', '피자스쿨', '피자', 'https://i.ibb.co/d4XpYg0f/images-1.jpg', 4.4, 119, 640, 14000, 2500, 30, 500, '20:30:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (7, '밀플랜비 한양대에리카점', '밀플랜비', '부리또', 'https://i.ibb.co/d0kzmg5F/images-2.jpg', 4.1, 88, 830, 20000, 2000, 25, 450, '22:00:00', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
 ON DUPLICATE KEY UPDATE `store_id` = `store_id`;
 
-INSERT INTO `spot` (`spot_id`, `name`, `description`, `map_image_url`, `created_at`, `updated_at`) VALUES
-    (1, '기숙사', '행복관 1층 로비 내 지정 픽업 구역', 'https://i.ibb.co/JjnYg2d5/picup3.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (2, '셔틀콕', '셔틀콕 정류장 옆 지정 픽업 구역', 'https://i.ibb.co/9mrNh5F9/pickup2.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
-    (3, 'ERICA 정문', '정문 수위실 옆 배달 픽업 구역', 'https://i.ibb.co/GQsg27Sn/pickup1.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
+INSERT INTO `spot` (`spot_id`, `name`, `short_name`, `description`, `map_image_url`, `created_at`, `updated_at`) VALUES
+    (1, '한양대학교 ERICA 행복관 1층', '기숙사', '행복관 1층 로비 내 지정 픽업 구역', 'https://i.ibb.co/JjnYg2d5/picup3.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (2, '한양대학교 ERICA 셔틀콕', '셔틀콕', '셔틀콕 정류장 옆 지정 픽업 구역', 'https://i.ibb.co/9mrNh5F9/pickup2.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR)),
+    (3, '한양대학교 ERICA 정문', 'ERICA 정문', '정문 수위실 옆 배달 픽업 구역', 'https://i.ibb.co/GQsg27Sn/pickup1.png', DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR), DATE_ADD(UTC_TIMESTAMP(), INTERVAL 9 HOUR))
 ON DUPLICATE KEY UPDATE `spot_id` = `spot_id`;
 
 INSERT INTO `menu` (`menu_id`, `store_id`, `name`, `description`, `price`, `image_url`, `portionable`, `created_at`, `updated_at`) VALUES

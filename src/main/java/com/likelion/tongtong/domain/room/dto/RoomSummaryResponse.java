@@ -8,6 +8,8 @@ import java.time.LocalDateTime;
 public record RoomSummaryResponse(
         Long roomId,
         String storeName,
+        @Schema(description = "지점명을 뺀 브랜드명 (나눠통 제목용)", example = "두찜")
+        String storeBrandName,
         String storeImageUrl,
         Track track,
         @Schema(types = {"string", "null"}, requiredMode = Schema.RequiredMode.NOT_REQUIRED)
@@ -25,6 +27,7 @@ public record RoomSummaryResponse(
         return new RoomSummaryResponse(
                 room.getId(),
                 room.getStore().getName(),
+                room.getStore().getBrandName(),
                 room.getStore().getImageUrl(),
                 room.getTrack(),
                 representativeMenuName,

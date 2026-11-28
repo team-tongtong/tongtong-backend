@@ -89,6 +89,7 @@ class StoreServiceTest {
     private Store createStore(String name) {
         return Store.builder()
                 .name(name)
+                .brandName(name)
                 .category("한식")
                 .imageUrl("https://example.com/store.png")
                 .rating(new BigDecimal("4.9"))

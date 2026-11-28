@@ -28,6 +28,10 @@ public class Store extends BaseTimeEntity {
     @Column(nullable = false, length = 50)
     private String name;
 
+    // 나눠통 제목에 쓰는 지점명 없는 브랜드명
+    @Column(nullable = false, length = 50)
+    private String brandName;
+
     @Column(nullable = false, length = 20)
     private String category;
 
@@ -59,10 +63,11 @@ public class Store extends BaseTimeEntity {
     private LocalTime lastOrderTime;
 
     @Builder
-    private Store(String name, String category, String imageUrl, BigDecimal rating, Integer reviewCount,
-                  Integer orderCount, Integer minOrderAmount, Integer deliveryFee, Integer deliveryMinutes,
-                  Integer distanceMeters, LocalTime lastOrderTime) {
+    private Store(String name, String brandName, String category, String imageUrl, BigDecimal rating,
+                  Integer reviewCount, Integer orderCount, Integer minOrderAmount, Integer deliveryFee,
+                  Integer deliveryMinutes, Integer distanceMeters, LocalTime lastOrderTime) {
         this.name = name;
+        this.brandName = brandName;
         this.category = category;
         this.imageUrl = imageUrl;
         this.rating = rating;

@@ -82,7 +82,7 @@ class RoomCreationTest {
                 where not exists (select 1 from users where user_id = 1)
                 """);
         store = saveStore();
-        spot = spotRepository.save(Spot.builder().name("통통 스팟").build());
+        spot = spotRepository.save(Spot.builder().name("통통 스팟").shortName("통통").build());
         personalMenu = saveMenu(store, "콜라", 2_500, false);
         shareableMenu = saveMenu(store, "찜닭", 27_800, true);
     }
@@ -258,7 +258,7 @@ class RoomCreationTest {
     }
 
     private Store saveStore() {
-        return storeRepository.save(Store.builder().name("테스트 가게").category("한식")
+        return storeRepository.save(Store.builder().name("테스트 가게").brandName("테스트").category("한식")
                 .rating(new BigDecimal("4.5")).reviewCount(0).orderCount(0).minOrderAmount(10_000)
                 .deliveryFee(2_000).deliveryMinutes(20).distanceMeters(300).lastOrderTime(LocalTime.of(21, 0))
                 .build());

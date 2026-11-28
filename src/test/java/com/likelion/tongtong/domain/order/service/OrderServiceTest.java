@@ -67,7 +67,7 @@ class OrderServiceTest {
     @BeforeEach
     void setUp() {
         store = storeRepository.save(createStore());
-        spot = spotRepository.save(Spot.builder().name("한양대 ERICA 행복관 1층").build());
+        spot = spotRepository.save(Spot.builder().name("한양대 ERICA 행복관 1층").shortName("기숙사").build());
     }
 
     @Test
@@ -363,6 +363,7 @@ class OrderServiceTest {
     private Store createStore() {
         return Store.builder()
                 .name("두찜 안산한대앞역점")
+                .brandName("두찜")
                 .category("찜닭")
                 .rating(new BigDecimal("4.9"))
                 .reviewCount(259)

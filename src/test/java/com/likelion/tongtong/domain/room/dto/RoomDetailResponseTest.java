@@ -43,6 +43,7 @@ class RoomDetailResponseTest {
                     "roomId": 15,
                     "storeId": 2,
                     "storeName": "테스트 가게",
+                    "storeBrandName": "테스트",
                     "track": "INDIVIDUAL",
                     "status": "ARRIVED",
                     "spotName": "정문",
@@ -88,11 +89,11 @@ class RoomDetailResponseTest {
     }
 
     private Room createRoom(Track track, RoomStatus status, Menu sharedMenu) {
-        Store store = Store.builder().name("테스트 가게").minOrderAmount(13_500).build();
+        Store store = Store.builder().name("테스트 가게").brandName("테스트").minOrderAmount(13_500).build();
         setField(store, "id", 2L);
         Room room = Room.builder()
                 .store(store)
-                .spot(Spot.builder().name("정문").build())
+                .spot(Spot.builder().name("정문").shortName("정문").build())
                 .track(track)
                 .status(status)
                 .sharedMenu(sharedMenu)
