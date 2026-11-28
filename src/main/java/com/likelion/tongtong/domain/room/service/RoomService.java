@@ -78,8 +78,10 @@ public class RoomService {
                 .stream()
                 .collect(Collectors.toMap(RoomParticipantCount::getRoomId, RoomParticipantCount::getParticipantCount));
 
+        // 참여자가 모두 취소해 0명이 된 방은 목록에 보이지 않게 하고, 마감 시각이 지나면 자동 취소에 맡긴다
         List<RoomSummaryResponse> summaries = rooms.stream()
-                .map(room -> RoomSummaryResponse.from(room, participantsByRoom.getOrDefault(room.getId(), 0L)))
+                .filter(room -> participantsByRoom.getOrDefault(room.getId(), 0L) > 0)
+                .map(room -> RoomSummaryResponse.from(room, participantsByRoom.get(room.getId())))
                 .toList();
         return new RoomListResponse(summaries);
     }
